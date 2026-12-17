@@ -161,7 +161,7 @@ Cada entorno tiene su propio namespace porque, si desarrollo y producción compa
 
 ### ¿Qué diferencia hay entre cambiar las réplicas con `replicas` y hacerlo con un parche?
 
-El campo `replicas` solo cambia el número de copias. Para cambiar otras cosas, como los argumentos (`args`) del catalogo o la memoria de web, necesité un parche, porque `replicas` no puede tocar esos campos.
+El resultado es el mismo. Con `replicas` solo pongo el nombre del Deployment y el número de copias, como en mis variantes. Con un parche tendría que escribir un trozo de Deployment con `apiVersion`, `kind`, `name` y `spec.replicas`, normalmente en un fichero aparte. Por eso uso `replicas` para escalar y dejo los parches para lo que no tiene un campo propio en mi caso, como los `args` del catalogo o la memoria de web.
 
 ### Si mañana hubiera un entorno de pruebas, ¿qué ficheros crearías y cuáles no tocarías?
 
