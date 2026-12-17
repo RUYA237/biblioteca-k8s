@@ -41,7 +41,7 @@ borrar:
 	kubectl delete -k $(DIR) --ignore-not-found
 
 test:
-	kubectl -n $(NS) run test-$(ENTORNO) --rm -i --quiet --restart=Never --image=busybox:1.37.0 -- sh -c 'wget -qO- -T 5 http://web > /dev/null && echo "web OK" && wget -qO- -T 5 http://catalogo'
+	kubectl -n $(NS) run test-$(ENTORNO) --rm -i --quiet --restart=Never --image=busybox:1.37.0 -- sh -c 'sleep 3; wget -qO- -T 5 http://web > /dev/null && echo "web OK" && wget -qO- -T 5 http://catalogo'
 
 todo:
 	$(MAKE) validar
