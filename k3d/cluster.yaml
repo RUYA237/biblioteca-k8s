@@ -1,0 +1,7 @@
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: biblioteca
+servers: 1
+agents: 2
+image: rancher/k3s:v1.35.5-k3s1
