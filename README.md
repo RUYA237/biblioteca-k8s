@@ -76,7 +76,6 @@ make -C k8s/labs/biblioteca todo ENTORNO=produccion
 ├── k3d/cluster.yaml
 └── k8s/labs/biblioteca/
     ├── Makefile
-    ├── README.md
     ├── base/
     └── overlays/
         ├── desarrollo/
