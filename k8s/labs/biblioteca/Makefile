@@ -8,7 +8,7 @@ NS = biblioteca-dev
 endif
 
 .DEFAULT_GOAL := help
-.PHONY: help ver validar deploy estado borrar
+.PHONY: help ver validar deploy test estado borrar todo
 
 help:
 	@echo "Uso: make <objetivo> ENTORNO=desarrollo|produccion"
@@ -18,6 +18,8 @@ help:
 	@echo "  deploy   Aplica la variante y espera a que esté lista"
 	@echo "  estado   Muestra Deployments y Services"
 	@echo "  borrar   Borra la variante indicada"
+	@echo "  test     Comprueba que web y catalogo responden"
+	@echo "  todo     Ejecuta validar, deploy y test"
 
 ver:
 	kubectl kustomize $(DIR)
@@ -37,3 +39,11 @@ estado:
 
 borrar:
 	kubectl delete -k $(DIR) --ignore-not-found
+
+test:
+	kubectl -n $(NS) run test-$(ENTORNO) --rm -i --quiet --restart=Never --image=busybox:1.37.0 -- sh -c 'wget -qO- -T 5 http://web > /dev/null && echo "web OK" && wget -qO- -T 5 http://catalogo'
+
+todo:
+	$(MAKE) validar
+	$(MAKE) deploy
+	$(MAKE) test
