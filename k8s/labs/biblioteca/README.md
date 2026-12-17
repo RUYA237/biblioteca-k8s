@@ -157,12 +157,12 @@ kube-system       Active   174m
 
 ### ¿Por qué el namespace se crea en cada variante y no en la base?
 
-_Pendiente_
+Cada entorno tiene su propio namespace porque, si desarrollo y producción compartieran uno, sus recursos chocarían. Con el mismo nombre solo existiría un Service, y el segundo despliegue lo sobrescribiría. Por eso cada variante define su namespace y la base no lo fija.
 
 ### ¿Qué diferencia hay entre cambiar las réplicas con `replicas` y hacerlo con un parche?
 
-_Pendiente_
+El campo `replicas` solo cambia el número de copias. Para cambiar otras cosas, como los argumentos (`args`) del catalogo o la memoria de web, necesité un parche, porque `replicas` no puede tocar esos campos.
 
 ### Si mañana hubiera un entorno de pruebas, ¿qué ficheros crearías y cuáles no tocarías?
 
-_Pendiente_
+Crearía la carpeta `overlays/pruebas/` con `kustomization.yaml`, `namespace.yaml` y `catalogo-patch.yaml`. No tocaría `base/` ni las carpetas de desarrollo y producción. En el Makefile no haría falta un objetivo nuevo, porque ya usa la variable `ENTORNO`; solo añadiría pruebas al `ifeq` que elige el namespace y a `validar`.
